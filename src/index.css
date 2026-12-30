@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-plum: #22101f;
+  --color-plum-soft: #2f172b;
+  --color-velvet: #7d1f46;
+  --color-velvet-deep: #591431;
+  --color-paper: #f7f0ee;
+  --color-cream: #f6f2ea;
+  --color-paper-warm: #efe4df;
+  --color-marigold: #f0ac3c;
+  --color-marigold-soft: #f6c978;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f2ea;
+    color: #22101f;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f6f2ea;
+    color: #22101f;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.perspective-book {
+  perspective: 2200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Realistic vertical-pleated crimson theater curtain inspired by cinema premiere */
+.pleated-curtain-left {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #1b0509 0px,
+      #63101d 18px,
+      #b52635 34px,
+      #e05849 44px,
+      #8c1724 58px,
+      #1e060a 76px
+    );
+}
+
+.pleated-curtain-right {
+  background-image:
+    repeating-linear-gradient(
+      270deg,
+      #1b0509 0px,
+      #63101d 18px,
+      #b52635 34px,
+      #e05849 44px,
+      #8c1724 58px,
+      #1e060a 76px
+    );
+}
+
+/* Split-flap countdown tile divider */
+.flip-tile {
+  position: relative;
+  background: linear-gradient(180deg, #1d0c13 0%, #2a121b 49%, #14080d 50%, #1c0b12 100%);
+  box-shadow:
+    0 12px 26px rgba(10, 2, 6, 0.55),
+    inset 0 1px 0 rgba(255, 226, 185, 0.22);
+}
+
+.flip-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(8, 2, 5, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 232, 200, 0.14);
+  pointer-events: none;
+}
+
+.cream-canvas {
+  background-color: #f6f2ea;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(240, 172, 60, 0.1), transparent 36%),
+    radial-gradient(circle at 88% 42%, rgba(125, 31, 70, 0.05), transparent 40%),
+    radial-gradient(rgba(34, 16, 31, 0.04) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+.doodle-bg {
+  background-color: #f6f2ea;
+  background-image:
+    radial-gradient(rgba(125, 31, 70, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(240, 172, 60, 0.09) 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: 0 0, 19px 19px;
+}
+
+.velvet-grain {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(240, 172, 60, 0.14), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(125, 31, 70, 0.34), transparent 48%);
+}
+
+.photo-placeholder {
+  background: linear-gradient(145deg, #3c1831 0%, #7d1f46 52%, #b56c3b 100%);
+}
+
+.paper-grain {
+  background-color: #fdfaf5;
+  background-image: radial-gradient(rgba(34, 16, 31, 0.03) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Glossy balloon highlight */
+.balloon-body {
+  position: relative;
+  border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+  box-shadow:
+    inset -8px -12px 20px rgba(0, 0, 0, 0.22),
+    inset 6px 8px 16px rgba(255, 255, 255, 0.35),
+    0 18px 30px rgba(0, 0, 0, 0.28);
+}
+
+.balloon-body::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 20%;
+  width: 24%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72), transparent 72%);
+  transform: rotate(-28deg);
+}
+
+@keyframes goldSheen {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(246, 201, 120, 0.32),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.sheen-hover:hover::after,
+.sheen-hover:focus-visible::after {
+  animation: goldSheen 0.9s ease-out forwards;
+}
+
+@keyframes softPulseRing {
+  0% { transform: scale(0.96); opacity: 0.6; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.cta-glow-ring {
+  position: relative;
+}
+
+.cta-glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 214, 138, 0.65);
+  animation: softPulseRing 2.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation-delay: 0.22s;
+  animation-duration: 0.72s;
+}
+
+.eq-bar-3 {
+  animation-delay: 0.44s;
+  animation-duration: 1.05s;
+}
+
+@keyframes candleGlow {
+  0%, 100% { opacity: 0.48; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.06); }
+}
+
+.candle-glow {
+  animation: candleGlow 4.2s ease-in-out infinite;
+}
+
+@keyframes ribbonScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-slow {
+  animation: ribbonScroll 36s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Soft translucent tape strips for polaroids */
+.washi-tape {
+  background: linear-gradient(135deg, rgba(255, 248, 224, 0.8), rgba(242, 224, 190, 0.65));
+  box-shadow: 0 2px 6px rgba(34, 16, 31, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

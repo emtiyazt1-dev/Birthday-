@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified;
+    }
+    function isAdmin() {
+      return verified() && request.auth.token.email == 'emtiyazt1@gmail.com';
+    }
+    function isAllowed() {
+      return isAdmin() || (verified() &&
+        exists(/databases/$(db)/documents/allowed/$(request.auth.token.email.lower())));
+    }
+    match /allowed/{email} {
+      allow get: if isAdmin() || (verified() && request.auth.token.email.lower() == email);
+      allow list, write: if isAdmin();
+    }
+    match /content/{doc} {
+      allow read: if isAllowed();
+      allow write: if isAdmin();
+    }
+  }
+}

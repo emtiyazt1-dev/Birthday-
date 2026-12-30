@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "AllowedGuest": {
+      "title": "AllowedGuest",
+      "description": "Email allowlist entry controlling who can view The Fairytale of Tahu.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the invited guest."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the guest was added."
+        }
+      },
+      "required": ["name", "addedAt"]
+    },
+    "BirthdayContent": {
+      "title": "BirthdayContent",
+      "description": "Editable birthday surprise copy stored in content/main and readable only by allowed users.",
+      "type": "object",
+      "properties": {
+        "heroSubtitle": { "type": "string", "maxLength": 240 },
+        "ribbonCaption": { "type": "string", "maxLength": 160 },
+        "polaroidCaptions": { "type": "array", "description": "Six handwritten polaroid captions." },
+        "polaroidNotes": { "type": "array", "description": "Six love notes revealed when tapping polaroids." },
+        "butterflyWinMessage": { "type": "string", "maxLength": 200 },
+        "magazineSubtitle": { "type": "string", "maxLength": 160 },
+        "reasons": { "type": "array", "description": "Reasons I love you." },
+        "herSmileTitle": { "type": "string", "maxLength": 120 },
+        "herSmileBody": { "type": "string", "maxLength": 2000 },
+        "usTitle": { "type": "string", "maxLength": 120 },
+        "usBody": { "type": "string", "maxLength": 2000 },
+        "thingsAboutTahu": { "type": "array", "description": "Sweet details about Tahu." },
+        "letterGreeting": { "type": "string", "maxLength": 120 },
+        "letterBody": { "type": "string", "maxLength": 8000 },
+        "letterSignOff": { "type": "string", "maxLength": 120 },
+        "promises": { "type": "array", "description": "Promises for our future together." },
+        "photoDiaryNotes": { "type": "array", "description": "Short diary captions for the magazine." },
+        "toManyMoreBody": { "type": "string", "maxLength": 2000 },
+        "galleryCaptions": { "type": "array", "description": "Twelve captions for photos 1.jpg through 12.jpg." },
+        "lanyardTitle": { "type": "string", "maxLength": 100 },
+        "lanyardSubtitle": { "type": "string", "maxLength": 120 },
+        "birthdayWishTitle": { "type": "string", "maxLength": 160 },
+        "birthdayWishBody": { "type": "string", "maxLength": 3000 },
+        "chatHeader": { "type": "string", "maxLength": 80 },
+        "chatMessages": { "type": "array", "description": "Sequential chat messages displayed in the phone mockup." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["letterBody", "birthdayWishBody"]
+    }
+  },
+  "firestore": {
+    "/allowed/{email}": {
+      "schema": { "$ref": "#/entities/AllowedGuest" },
+      "description": "Allowlist keyed by lowercase verified email address."
+    },
+    "/content/{doc}": {
+      "schema": { "$ref": "#/entities/BirthdayContent" },
+      "description": "Private birthday surprise content stored at content/main."
+    }
+  }
+}

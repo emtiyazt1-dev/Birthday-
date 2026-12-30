@@ -1,0 +1,6 @@
+{
+  "name": "SyncDesk",
+  "description": "Real-time cross-device workspace for notes, tasks, and links powered by Firebase Authentication and Cloud Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
